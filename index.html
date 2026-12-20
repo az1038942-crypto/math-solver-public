@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حل‌کننده و آموزگار ریاضی | خوارزمی</title>
+<script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/all.min.js"></script>
+<style>
+*{box-sizing:border-box}body{font-family:Tahoma,sans-serif;max-width:760px;margin:0 auto;padding:14px;background:#f4f6fb;color:#1c2434;line-height:1.8}
+h1{font-size:19px;color:#1a3d7c;text-align:center;margin:6px 0}.sub{text-align:center;color:#5b6579;font-size:12px;margin-bottom:10px}
+.tabs{display:flex;gap:6px;margin-bottom:8px}.tabs button{flex:1;padding:9px 4px;border:0;border-radius:10px;background:#e3e9f7;color:#1a3d7c;font-family:inherit;font-size:12px}
+.tabs button.on{background:#1a3d7c;color:#fff}
+.card{background:#fff;padding:14px;border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.06);margin-bottom:10px}
+label{display:block;font-size:12px;color:#3b475c;margin:6px 0 4px}
+input[type=text],textarea{width:100%;padding:10px;font-size:15px;border:1.5px solid #d0d7e6;border-radius:10px;direction:ltr;text-align:center;font-family:inherit}
+textarea{min-height:65px;text-align:left}
+.btn{width:100%;margin-top:8px;padding:11px;background:#1a3d7c;color:#fff;border:0;border-radius:10px;font-size:14px;font-family:inherit}
+.btn.g{background:#0b6b3a}
+.pad{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:8px}
+.pad button{padding:9px 2px;border:1px solid #cfd8ea;background:#f8faff;color:#1a3d7c;border-radius:8px;font-size:14px;font-weight:bold}
+.pad button:active{background:#1a3d7c;color:#fff}
+.ex{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:8px}
+.ex span{background:#eaf0ff;color:#1a3d7c;padding:4px 8px;border-radius:8px;font-size:11px;direction:ltr}
+.step{background:#f8faff;border-right:4px solid #1a3d7c;padding:9px 10px;border-radius:8px;margin-top:7px;font-size:13px}
+.ltr{direction:ltr;display:inline-block;unicode-bidi:isolate}
+.expr{display:inline-flex;align-items:center;gap:3px;flex-wrap:wrap;direction:ltr;unicode-bidi:isolate}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;direction:ltr;margin:0 2px;line-height:1.05;font-size:1em}
+.frac .num{border-bottom:1.5px solid currentColor;padding:0 4px 1px}
+.frac .den{padding-top:1px}
+.final{background:#e9f8ef;border:1px solid #b7e4c7;color:#0b6b3a;padding:10px;border-radius:10px;font-weight:bold;font-size:16px;margin-top:6px}
+.err{background:#fff0f0;border:1px solid #ffc9c9;color:#a61b1b;padding:9px;border-radius:8px;margin-top:8px;font-size:13px}
+.ok{background:#e9f8ef;border:1px solid #b7e4c7;color:#0b6b3a;padding:9px;border-radius:8px;margin-top:8px;font-size:13px}
+.hint{background:#fff8e6;border:1px solid #ffe08a;color:#6b4e00;padding:9px;border-radius:8px;margin-top:8px;font-size:12px}
+.hide{display:none}img#pv{max-width:100%;border-radius:10px;margin-top:8px;display:none}
+.st{font-size:12px;color:#5b6579;margin-top:6px;text-align:center}
+</style>
+</head>
+<body>
+<h1>حل‌کننده و آموزگار ریاضی</h1>
+<div class="sub">مرحله‌به‌مرحله + بررسی پاسخ شما + عکس سوال</div>
+
+<div class="tabs">
+<button id="t1" class="on" onclick="tab(1)">حل مرحله‌به‌مرحله</button>
+<button id="t2" onclick="tab(2)">بررسی پاسخ من</button>
+<button id="t3" onclick="tab(3)">عکس سوال</button>
+</div>
+
+<div class="pad" dir="ltr">
+<button onclick="ins('√')">√</button><button onclick="ins('^')">x^y</button><button onclick="ins('/')">/</button>
+<button onclick="ins('(')">(</button><button onclick="ins(')')">)</button><button onclick="ins('x')">x</button>
+<button onclick="ins('=')">=</button><button onclick="ins('+')">+</button><button onclick="ins('-')">−</button>
+<button onclick="ins('.')">.</button><button onclick="ins('B')">⌫</button><button onclick="ins('C')">C</button>
+</div>
+
+<div id="p1" class="card">
+<label>سوال را وارد کن:</label>
+<input type="text" id="q1" placeholder="2x+3=7 یا √50 یا 3/4 - 5/6 یا 5.6">
+<button class="btn" onclick="run1()">حل مرحله‌به‌مرحله</button>
+<div class="hint">راهنما: برای کسر از <b>/</b> استفاده کن (مثل <span dir="ltr">5/6</span> = پنج ششم). برای اعشار از <b>نقطه</b> استفاده کن (مثل <span dir="ltr">5.6</span> = پنج و شش‌دهم).</div>
+<div class="ex">
+<span onclick="s1('2x+3=7')">2x+3=7</span>
+<span onclick="s1('3(x-1)=2x+4')">3(x-1)=2x+4</span>
+<span onclick="s1('x^2-5x+6=0')">x^2-5x+6=0</span>
+<span onclick="s1('جذر 50')">جذر 50</span>
+<span onclick="s1('√144')">√144</span>
+<span onclick="s1('1/2 + 1/3')">1/2 + 1/3</span>
+<span onclick="s1('3/4 - 5/6')">3/4 - 5/6</span>
+<span onclick="s1('5.6')">5.6</span>
+<span onclick="s1('5.6 - 3/4')">5.6 - 3/4</span>
+</div>
+<div id="o1"></div>
+</div>
+
+<div id="p2" class="card hide">
+<label>۱) سوال:</label>
+<input type="text" id="q2" placeholder="2x+3=7">
+<label>۲) جواب خودت:</label>
+<input type="text" id="a2" placeholder="2 یا 5/6 یا 5√2">
+<button class="btn g" onclick="run2()">بررسی کن</button>
+<div class="ex">
+<span onclick="c2('2x+3=7','2')">2x+3=7 (جواب من 2)</span>
+<span onclick="c2('1/2 + 1/3','2/5')">1/2+1/3 (جواب من 2/5)</span>
+<span onclick="c2('جذر 50','5√2')">جذر 50 (جواب من 5√2)</span>
+</div>
+<div id="o2"></div>
+</div>
+
+<div id="p3" class="card hide">
+<label>عکس سوال (متن چاپی واضح):</label>
+<input type="file" id="f3" accept="image/*" onchange="ocr(event)">
+<img id="pv">
+<div id="st3" class="st"></div>
+<label>متن تشخیص‌داده‌شده (قابل ویرایش):</label>
+<textarea id="tx3" placeholder="متن عکس اینجا می‌آید..."></textarea>
+<button class="btn" onclick="run3()">حل کن</button>
+<div class="hint">خواندن دست‌خط خطا دارد؛ متن را قبل از حل اصلاح کن.</div>
+<div id="o3"></div>
+</div>
+
+<script>
+let lastIn='q1';
+document.addEventListener('focusin',e=>{if((e.target.tagName==='INPUT'&&e.target.type!=='file')||e.target.tagName==='TEXTAREA')lastIn=e.target.id});
+function ins(s){let el=document.getElementById(lastIn)||q1;if(s==='C'){el.value='';return}if(s==='B'){el.value=el.value.slice(0,-1);return}el.value+=s}
+function tab(n){for(let i=1;i<=3;i++){document.getElementById('p'+i).classList.toggle('hide',i!==n);document.getElementById('t'+i).classList.toggle('on',i===n)}}
+function en(s){let f="۰۱۲۳۴۵۶۷۸۹",a="٠١٢٣٤٥٦٧٨٩";for(let i=0;i<10;i++)s=s.split(f[i]).join(i).split(a[i]).join(i);return s}
+function norm(str){
+let s=en((str||'').trim()).replace(/[٫,]/g,'.').replace(/×/g,'*').replace(/÷/g,'/').replace(/[−–—]/g,'-').replace(/√|جذر|رادیکال/g,'sqrt').replace(/به توان/g,'^').replace(/ایکس/g,'x').replace(/مساوی/g,'=');
+s=s.replace(/sqrt\s*\(([^()]+)\)/g,'sqrt($1)').replace(/sqrt\s*([0-9a-zA-Z_.]+)/g,'sqrt($1)');
+s=s.replace(/sqrt/g,'§').replace(/(\d)\s*([a-zA-Z(])/g,'$1*$2').replace(/\)\s*(\d|[a-zA-Z(])/g,')*$1').replace(/([a-zA-Z])\s*\(/g,'$1*(').replace(/§/g,'sqrt');
+return s.replace(/\s+/g,'');
+}
+function gcd(a,b){a=Math.abs(Math.round(a));b=Math.abs(Math.round(b));while(b){[a,b]=[b,a%b]}return a||1}
+function lcm(a,b){return Math.abs(a*b)/gcd(a,b)}
+function fr(n,d){if(d<0){n=-n;d=-d}let g=gcd(n,d);n/=g;d/=g;return d===1?''+n:n+'/'+d}
+function vf(n,d){
+n=Math.round(n*1e6)/1e6;d=Math.round(d*1e6)/1e6;
+if(!d)return '∞';if(n===0)return '0';
+if(Math.abs(n)%1>1e-6||Math.abs(d)%1>1e-6){return String(Math.round((n/d)*1e6)/1e6).replace('-','−')}
+if(d===1)return String(n).replace('-','−');if(d===-1)return String(-n).replace('-','−');
+let neg=(n<0)!==(d<0);return (neg?'−':'')+`<span class="frac"><span class="num">${Math.abs(n)}</span><span class="den">${Math.abs(d)}</span></span>`;
+}
+function vfr(n,d){
+if(d<0){n=-n;d=-d}
+n=Math.round(n*1e6)/1e6;d=Math.round(d*1e6)/1e6;
+if(Math.abs(n)%1>1e-6||Math.abs(d)%1>1e-6){return String(Math.round((n/d)*1e6)/1e6).replace('-','−')}
+let g=gcd(n,d);n/=g;d/=g;return vf(n,d);
+}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function r6(n){return Math.round(n*1e6)/1e6}
+function pr(s){return String(s).replace(/\^2/g,'²').replace(/(\d)\*([a-zA-Z(])/g,'$1$2').replace(/\*\(/g,'(').replace(/\+\(-/g,'-(').replace(/\+\-/g,'-').replace(/--/g,'+').replace(/([a-zA-Z0-9)])\*([a-zA-Z(])/g,'$1$2').replace(/\b1([a-zA-Z])/g,'$1')}
+function sp(s){return pr(s).replace(/\s+/g,'').replace(/\+/g,' + ').replace(/([a-zA-Z0-9²)])-/g,'$1 - ').trim()}
+function term(a,v){a=r6(a);if(!a)return '0';if(a===1)return v;if(a===-1)return '-'+v;return a+v}
+function sh(st,fin){let h='';st.forEach((x,i)=>h+=`<div class="step"><b>مرحله ${i+1}:</b> ${x}</div>`);if(fin)h+=`<div class="final">${fin}</div>`;return h}
+
+function decInfo(tok){let[a,b]=tok.split('.');let den=Math.pow(10,b.length);let num=parseInt((a||'0')+b,10);return{n:num,d:den}}
+function prepDecimals(e){
+let st=[];
+if(!/\d+\.\d+/.test(e))return{e,st};
+let conv=e.replace(/\d+\.\d+/g,m=>{
+let f=decInfo(m),g=gcd(f.n,f.d),sn=f.n/g,sd=f.d/g;
+st.push(`تبدیل عدد اعشاری به کسر: <span class="expr">${m} = ${vf(f.n,f.d)}${g>1?' = '+vf(sn,sd):''}</span>`);
+return `${f.n}/${f.d}`;
+});
+return{e:conv,st};
+}
+
+function fracStep(e0){
+let pd=prepDecimals(e0),e=pd.e;
+if(!e.includes('/')||/[a-zA-Z]/.test(e))return null;
+let ts=e.match(/[+\-]?[^+\-]+/g);if(!ts||!ts.length)return null;
+let fs=[];
+for(let t of ts){t=t.trim();let sg=1;
+if(t[0]==='-'){sg=-1;t=t.slice(1)}else if(t[0]==='+')t=t.slice(1);
+let m=t.match(/^(\d+)\/(\d+)$/);
+if(m){let n=+m[1],d=+m[2];if(!d)return null;fs.push({sg,n,d})}
+else if(/^\d+$/.test(t))fs.push({sg,n:+t,d:1});
+else return null;
+}
+let st=[...pd.st];
+let eh=fs.map((f,i)=>{let sg=f.sg<0?(i===0?'−':' − '):(i===0?'':' + ');return sg+vf(f.n,f.d)}).join('');
+st.push(`عبارت: <span class="expr">${eh}</span>`);
+
+if(fs.length===1){
+let f=fs[0],g=gcd(f.n,f.d),sn=f.n/g,sd=f.d/g;
+if(g>1)st.push(`ساده‌سازی کسر با تقسیم صورت و مخرج بر ب.م.م (${g}): <span class="expr">${vf(f.n,f.d)} = ${vf(sn,sd)}</span>`);
+else st.push('کسر ساده‌تر نمی‌شود (ب.م.م = ۱).');
+if(sd!==1&&Math.abs(sn)>sd){let w=Math.trunc(sn/sd),rem=Math.abs(sn%sd);st.push(`به صورت عدد مخلوط: <span class="expr">${w} و ${vf(rem,sd)}</span>`)}
+let dc=(sn/sd).toFixed(6).replace(/\.?0+$/,'');
+return{st,fin:`جواب دقیق: <span class="expr">${vf(sn,sd)}</span> ≈ ${dc}`};
+}
+
+let L=1;fs.forEach(f=>L=lcm(L,f.d));
+st.push(`مخرج‌ها: ${fs.map(f=>f.d).join(' , ')} ← ک.م.م = <b>${L}</b>`);
+let cv=fs.map(f=>({...f,m:L/f.d,nn:f.n*(L/f.d)}));
+st.push('تبدیل به مخرج مشترک: <span class="expr">'+cv.map(f=>`${f.sg<0?'−':''}${vf(f.n,f.d)} = ${f.sg<0?'−':''}${vf(f.nn,L)}`).join(' ، ')+'</span>');
+let np=cv.map(f=>(f.sg<0?'-':'+')+f.nn).join(' ').replace(/^\+/,''),tot=cv.reduce((a,f)=>a+f.sg*f.nn,0);
+st.push(`صورت‌ها را جمع/تفریق می‌کنیم: <span class="expr">(${np}) ÷ ${L} = ${vf(tot,L)}</span>`);
+let g=gcd(tot,L);
+if(g>1)st.push(`ب.م.م صورت و مخرج = ${g} ← تقسیم هر دو بر ${g}: <span class="expr">${vfr(tot,L)}</span>`);
+else st.push('کسر ساده‌تر نمی‌شود (ب.م.م = ۱).');
+let dc=(tot/L).toFixed(6).replace(/\.?0+$/,''),decStr=Number.isInteger(tot/L)?'':' ≈ '+dc;
+return{st,fin:`جواب نهایی: <span class="expr">${vfr(tot,L)}</span>${decStr}`};
+}
+
+function sqrtStep(e){
+let m=e.match(/^sqrt\((\d+)\)$/)||e.match(/^sqrt(\d+)$/);if(!m)return null;let n=+m[1],st=[`عبارت: <span class="ltr">√${n}</span>`];
+if(!n)return{st,fin:'جواب: 0'};let x=n,f={};
+for(let p=2;p*p<=x;p++)while(x%p===0){f[p]=(f[p]||0)+1;x/=p}if(x>1)f[x]=(f[x]||0)+1;
+st.push(`تجزیه ${n} به عوامل اول: <span class="ltr">${Object.entries(f).map(([p,c])=>c>1?`${p}^${c}`:p).join(' × ')}</span>`);
+let out=1,in_=1,pl=[];for(let[p,c]of Object.entries(f)){let pr2=Math.floor(c/2);if(pr2){out*=Math.pow(+p,pr2);pl.push(p+'×'+p)}if(c%2)in_*=+p}
+if(pl.length)st.push('جفت‌های مربع کامل بیرون می‌آیند: '+pl.join(' ، '));else st.push('مربع کامل داخل رادیکال نیست.');
+if(in_===1){st.push('داخل رادیکال ۱ ماند ← حذف می‌شود.');return{st,fin:'جواب دقیق: '+out}}
+let dc=Math.sqrt(n).toFixed(6).replace(/\.?0+$/,''),sim=(out===1?'√'+in_:out+'√'+in_);
+st.push(`شکل ساده: <span class="ltr">${sim}</span>`);return{st,fin:`جواب دقیق: ${sim} ≈ ${dc}`};
+}
+function ev(poly,v,x){try{let o={};o[v]=x;return +nerdamer(poly,o).evaluate().text('decimals')}catch(_){return NaN}}
+function quadStr(a,b,c,v){a=r6(a);b=r6(b);c=r6(c);let s='';if(a)s+=term(a,v+'²');if(b)s+=(s?(b>0?' + ':' - '):(b<0?'-':''))+term(Math.abs(b),v);if(c)s+=(s?(c>0?' + ':' - '):(c<0?'-':''))+Math.abs(c);return(s||'0')+' = 0'}
+
+function eqStep(e){
+if(!e.includes('='))return null;
+let ps=e.split('=');if(ps.length!==2)return null;
+let L=ps[0].trim(),R=ps[1].trim();if(!L||!R)return null;
+let cl=e.replace(/sqrt/g,''),vm=cl.match(/[a-zA-Z]/);
+if(!vm)return{st:['معادله متغیر ندارد.'],fin:''};
+let v=vm[0],st=[`معادله اصلی: <span class="ltr">${esc(sp(L))} = ${esc(sp(R))}</span>`];
+let Le,Re;
+try{Le=nerdamer('expand('+L+')').toString();Re=nerdamer('expand('+R+')').toString()}catch(_){return null}
+let l0=ev(Le,v,0),l1=ev(Le,v,1),r0=ev(Re,v,0),r1=ev(Re,v,1);
+if(!isFinite(l0)||!isFinite(l1)||!isFinite(r0)||!isFinite(r1))return null;
+let polyAll=nerdamer('expand(('+L+')-('+R+'))').toString();
+let p0=ev(polyAll,v,0),p1=ev(polyAll,v,1),p2=ev(polyAll,v,2);
+let aq=r6((p2-2*p1+p0)/2),bl=r6(p1-p0-aq),c0=r6(p0);
+if(Math.abs(aq)<1e-9){
+let aL=r6(l1-l0),cL=r6(l0),aR=r6(r1-r0),cR=r6(r0);
+if(L.includes('(')||R.includes('('))st.push(`باز کردن پرانتز و ساده‌سازی هر طرف: <span class="ltr">${esc(sp(Le))} = ${esc(sp(Re))}</span>`);
+if(aL===0&&aR!==0){st.push(`دو طرف را جابه‌جا می‌کنیم تا ${v} در سمت چپ باشد: <span class="ltr">${esc(sp(Re))} = ${esc(sp(Le))}</span>`);[aL,aR]=[aR,aL];[cL,cR]=[cR,cL]}
+let A=r6(aL-aR),C=r6(cR-cL);
+if(Math.abs(A)<1e-9)return{st,fin:Math.abs(C)<1e-9?'بی‌شمار جواب دارد (اتحاد).':'جواب ندارد.'};
+let left=term(aL,v);
+if(aR>0)left+=' - '+term(aR,v);else if(aR<0)left+=' + '+term(Math.abs(aR),v);
+let right=String(cR);
+if(cL>0)right+=' - '+cL;else if(cL<0)right+=' + '+Math.abs(cL);
+st.push(`انتقال جملات: ${v}ها را به سمت چپ و عددها را به سمت راست می‌بریم (با تغییر علامت): <span class="ltr">${esc(left)} = ${esc(right)}</span>`);
+st.push(`ساده‌سازی دو طرف: <span class="ltr">${term(A,v)} = ${C}</span>`);
+if(Math.abs(A)!==1){
+st.push(`دو طرف را بر ضریب ${v} (یعنی ${A}) تقسیم می‌کنیم: <span class="ltr">${v} = ${vf(C,A)}</span>`);
+if(A!==0&&Math.abs(C/A-Math.round(C/A))<1e-6)st.push(`نتیجه تقسیم: <span class="ltr">${v} = ${Math.round(C/A)}</span>`);
+else if(A!==0&&Math.abs(A)%1<1e-6&&Math.abs(C)%1<1e-6){let g=gcd(C,A);if(g>1)st.push(`ساده‌سازی کسر با تقسیم صورت و مخرج بر ${g}: <span class="ltr">${v} = ${vfr(C,A)}</span>`)}
+}
+return{st,fin:`${v} = <span class="expr">${vfr(C,A)}</span>`};
+}
+let a=r6(aq),b=r6(bl),c=r6(c0);
+st.push(`فرم استاندارد معادله درجه دوم: <span class="ltr">${esc(quadStr(a,b,c,v))}</span>`);
+st.push(`ضرایب: <span class="ltr">a = ${a} ، b = ${b} ، c = ${c}</span>`);
+let d=r6(b*b-4*a*c);
+st.push(`دلتا: Δ = b² - 4ac = (${b})² - 4×(${a})×(${c}) = <b>${d}</b>`);
+if(d<0){st.push('چون Δ منفی است، ریشه حقیقی ندارد.');return{st,fin:'جواب حقیقی ندارد'}}
+let sq=r6(Math.sqrt(d));
+st.push(`چون Δ ${d===0?'صفر':'مثبت'} است؛ √Δ = ${sq}`);
+st.push(`فرمول ریشه‌ها: <span class="ltr">${v} = (-b ± √Δ) / 2a = (${-b} ± ${sq}) / ${2*a}</span>`);
+let x1=r6((-b+sq)/(2*a)),x2=r6((-b-sq)/(2*a));
+return{st,fin:d===0?`ریشه تکراری: ${v} = ${x1}`:`ریشه‌ها: ${v}₁ = ${x1} ، ${v}₂ = ${x2}`};
+}
+
+function genSolve(e){
+try{
+if(e.includes('=')){let cl=e.replace(/sqrt/g,''),m=cl.match(/[a-zA-Z]/),v=m?m[0]:'x',sol;try{sol=nerdamer.solve(e,v).toString()}catch(_){let p=e.split('=');sol=nerdamer.solve('('+p[0]+')-('+p[1]+')',v).toString()}
+return{st:[`حل جبری برای ${v}`],fin:`${v} = ${sol.replace(/[\[\]]/g,'')}`}}
+let sm=nerdamer('simplify('+e+')').toString(),dc='';try{dc=nerdamer(e).evaluate().text('decimals',6)}catch(_){}
+return{st:['ساده‌سازی عبارت'],fin:`${pr(sm)}${dc?' ≈ '+dc:''}`}}catch(_){return{st:['خطا در حل عبارت.'],fin:''}}
+}
+
+function solve(raw){
+let e=norm(raw);if(!e)return{st:['ورودی خالی است.'],fin:''};let r=null;
+if(e.includes('='))r=eqStep(e);
+if(!r&&e.includes('sqrt'))r=sqrtStep(e);
+if(!r)r=fracStep(e);
+if(!r)r=genSolve(e);
+return r;
+}
+function s1(v){q1.value=v;run1()}
+function run1(){let r=solve(q1.value);o1.innerHTML=sh(r.st,r.fin)}
+
+function c2(q,a){q2.value=q;a2.value=a;run2()}
+function run2(){
+let qv=q2.value,av=a2.value;if(!qv.trim()||!av.trim()){o2.innerHTML='<div class="err">سوال و جواب را وارد کن.</div>';return}
+let full=solve(qv),e=norm(qv),cl=e.replace(/sqrt/g,''),m=cl.match(/[a-zA-Z]/),v=m?m[0]:null,sols=[];
+if(e.includes('=')&&v){try{let p=e.split('='),poly=nerdamer('expand(('+p[0]+')-('+p[1]+'))').toString(),p0=ev(poly,v,0),p1=ev(poly,v,1),p2=ev(poly,v,2),aq=(p2-2*p1+p0)/2,bl=p1-p0-aq,c0=p0;
+if(Math.abs(aq)<1e-9){if(Math.abs(bl)>1e-9)sols.push(-c0/bl)}else{let d=bl*bl-4*aq*c0;if(d>=0){sols.push((-bl+Math.sqrt(d))/(2*aq));sols.push((-bl-Math.sqrt(d))/(2*aq))}}}catch(_){}}
+let uv=NaN;try{uv=+nerdamer(norm(av).replace(/\b([a-zA-Z])\s*=/g,'')).evaluate().text('decimals')}catch(_){}
+let ok=false;if(sols.length)ok=sols.some(cv=>Math.abs(cv-uv)<1e-6);
+else try{let cv=+nerdamer(e).evaluate().text('decimals');ok=Math.abs(cv-uv)<1e-5}catch(_){}
+if(ok){o2.innerHTML='<div class="ok">✅ آفرین! پاسخ تو درست است.</div>'+sh(full.st,full.fin);return}
+let hint=!isNaN(uv)?(sols.length&&Math.abs(sols[0]+uv)<1e-6?'علامت مثبت/منفی را چک کن.':'پاسخ با جواب دقیق برابر نیست؛ مراحل را ببین.'):'پاسخ قابل خواندن نبود؛ مثلاً 5√2 یا عدد اعشاری بنویس.';
+o2.innerHTML='<div class="err">❌ پاسخ درست نیست.</div><div class="hint">💡 '+hint+'</div>'+sh(full.st,full.fin);
+}
+
+function ocr(ev2){
+let file=ev2.target.files&&ev2.target.files[0];if(!file)return;
+pv.src=URL.createObjectURL(file);pv.style.display='block';st3.textContent='در حال خواندن عکس...';
+let go=()=>Tesseract.recognize(file,'eng',{logger:m=>{if(m.status)st3.textContent=m.status+' '+(m.progress?Math.round(m.progress*100)+'%':'')}})
+.then(({data:{text}})=>{tx3.value=(text||'').replace(/\n+/g,' ').replace(/\s+/g,' ').trim();st3.textContent='خواندن تمام شد ✅ متن را بررسی/اصلاح کن و «حل کن» را بزن.'})
+.catch(e=>st3.textContent='خطا در خواندن عکس: '+e.message);
+if(window.Tesseract)go();else{let s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=go;s.onerror=()=>st3.textContent='کتابخانه OCR لود نشد؛ متن را دستی در کادر بنویس.';document.head.appendChild(s)}
+}
+function run3(){let r=solve(tx3.value);o3.innerHTML=sh(r.st,r.fin)}
+</script>
+</body>
+</html>
